@@ -55,8 +55,8 @@ The OLTP source is the well-known MySQL sample database sakila (16 tables). In t
 
 After the test rows were added to prove that the ETL is re-runnable (Section 8) the OLTP holds 16,046 rentals, 16,046 payments and 600 customers. The source profiling queries showed: 0 payments with a NULL rental_id, 0 rentals with more than one payment, 0 films in more than one category, and 183 rentals not yet returned.
 
-![Figure 1.1: Source profiling query on the OLTP: pay_null_rental=0, rentals_multi_pay=0, films_multi_cat=0, not_returned=183 (file screenshots/12_rerun_zero.png)](screenshots/12_rerun_zero.png)
-*Figure 1.1: Source profiling query on the OLTP: pay_null_rental=0, rentals_multi_pay=0, films_multi_cat=0, not_returned=183 (file screenshots/12_rerun_zero.png)*
+![Figure 1.1: Source profiling query on the OLTP: pay_null_rental=0, rentals_multi_pay=0, films_multi_cat=0, not_returned=183 (file screenshots/00_source_profiling.png)](screenshots/00_source_profiling.png)
+*Figure 1.1: Source profiling query on the OLTP: pay_null_rental=0, rentals_multi_pay=0, films_multi_cat=0, not_returned=183 (file screenshots/00_source_profiling.png)*
 
 ## 2. Business Questions
 
@@ -336,8 +336,8 @@ Implemented: the facts are historical events (a rental never changes), so existi
 
 Before the load: the missing-surrogate-key count is printed (it must be 0), and duplicates, NULLs and invalid rows are cleaned in the Transform step. After the load: the 8 reconciliation checks of Section 6 compare the warehouse with the OLTP source.
 
-![Figure 5.2: Row counts of the warehouse tables after the load (file screenshots/04_load.png)](screenshots/04_load.png)
-*Figure 5.2: Row counts of the warehouse tables after the load (file screenshots/04_load.png)*
+![Figure 5.2: Row counts of the warehouse tables after the load (file screenshots/04_row_counts.png)](screenshots/04_row_counts.png)
+*Figure 5.2: Row counts of the warehouse tables after the load (file screenshots/04_row_counts.png)*
 
 ![Figure 5.3: Section 4 of the notebook: row counts and the last 5 rows of fact_rental (file screenshots/05_dw_data.png)](screenshots/05_dw_data.png)
 *Figure 5.3: Section 4 of the notebook: row counts and the last 5 rows of fact_rental (file screenshots/05_dw_data.png)*
@@ -498,8 +498,8 @@ The script 02_test_new_data.sql inserts into sakila: 2 new rentals, 2 new paymen
 ![Figure 8.2a: 02_test_new_data.sql in Workbench: OLTP counts after inserting the new data, 16,046 / 16,046 / 600 (file screenshots/10_new_data_oltp.png)](screenshots/10_new_data_oltp.png)
 *Figure 8.2a: 02_test_new_data.sql in Workbench: OLTP counts after inserting the new data, 16,046 / 16,046 / 600 (file screenshots/10_new_data_oltp.png)*
 
-![Figure 8.2b: The same script run in Workbench, with the movie_dw and sakila schemas and the insert statements in the output log (file screenshots/11_rerun_new.png)](screenshots/11_rerun_new.png)
-*Figure 8.2b: The same script run in Workbench, with the movie_dw and sakila schemas and the insert statements in the output log (file screenshots/11_rerun_new.png)*
+![Figure 8.2b: The same script run in Workbench, with the movie_dw and sakila schemas and the insert statements in the output log (file screenshots/10_new_data_oltp_2.png)](screenshots/10_new_data_oltp_2.png)
+*Figure 8.2b: The same script run in Workbench, with the movie_dw and sakila schemas and the insert statements in the output log (file screenshots/10_new_data_oltp_2.png)*
 
 ### Step 3: Re-run the ETL
 
@@ -582,16 +582,16 @@ movie_dw/
 | 02_model_eer.png | EER diagram of the star schema (Workbench) |
 | 02_model_tables.png | DW tables in Workbench |
 | 03_extract_after_new_data.png | Extract step: 12 tables |
-| 04_load.png | Row counts of the DW tables |
+| 04_row_counts.png | Row counts of the DW tables |
 | 05_dw_data.png | Section 4: row counts and last 5 fact rows |
 | 06_q1.png / 06_q1_1.png | Chart Q1 / its result table |
 | 07_q5.png / 07_q5_5.png | Chart Q5 / its result table |
 | 08_q9.png / 08_q9_9.png | Chart Q9 / its result table |
 | 09_quality.png | 8 data quality checks |
 | 10_new_data_oltp.png | OLTP counts after new data |
-| 11_rerun_new.png | Workbench view of the inserted test data |
+| 10_new_data_oltp_2.png | Workbench view of the inserted test data |
 | 11_rerun_new_data_dims.png / _fact.png | ETL re-run after new data (dimensions / fact) |
-| 12_rerun_zero.png | Source profiling query on the OLTP |
+| 00_source_profiling.png | Source profiling query on the OLTP |
 | 12_rerun_zero_dims.png / _fact.png | ETL re-run with no new data (dimensions / fact) |
 
 ## Appendix A: DDL of the Data Warehouse (01_create_dw_tables.sql)
